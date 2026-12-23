@@ -1,3 +1,56 @@
+# Auto-Updater (`units.csv` 1-Click Tool)
+
+Fork of [jaek898/wt-localization](https://github.com/jaek898/wt-localization) with a standalone 1-click updater for Windows (**no Python required**).
+
+## Download (Releases)
+
+Grab the ready-to-run `.exe` from [**Releases**](https://github.com/Xeon55/wt-localization/releases/latest):
+
+| File | Roundels Variant | Console UI Language |
+|---|---|---|
+| `Update_WT_Units_Modified Roundels_EN.exe` | Modified Roundels | English |
+| `Update_WT_Units_DefaultRoundels_EN.exe` | Default Roundels | English |
+| `Update_WT_Units_Modified Roundels.exe` | Modified Roundels | Українська |
+| `Update_WT_Units_DefaultRoundels.exe` | Default Roundels | Українська |
+
+## What It Does Automatically
+
+1. Detects your War Thunder folder automatically (or asks once and saves it in `wt_units_updater.json`).
+2. Enables `testLocalization:b=yes` inside `config.blk` (creating a `config.blk.bak` backup).
+3. Downloads and validates the latest `units.csv` directly from upstream `jaek898/wt-localization`.
+4. Backs up your existing `lang/units.csv` and writes the updated file.
+
+> If War Thunder is currently running, switch the game language back and forth once in Settings to reload `units.csv`.
+
+## Run from Source / Build
+
+Requires Python 3.10+ (stdlib only; PyInstaller for building `.exe`):
+
+```powershell
+# Run directly
+python scripts/update_wt_units.py --lang en --variant "Modified Roundels"
+python scripts/update_wt_units.py --lang uk --variant "Default Roundels"
+
+# Build standalone .exe
+pyinstaller --onefile --console --name "Update_WT_Units_Modified Roundels_EN" scripts/update_wt_units_en.py
+pyinstaller --onefile --console --name Update_WT_Units_DefaultRoundels_EN scripts/update_wt_units_default_en.py
+```
+
+---
+
+## Автооновлення `units.csv` в 1 клік (Українська)
+
+Форк [jaek898/wt-localization](https://github.com/jaek898/wt-localization) з готовими автономними `.exe` апдейтерами для Windows (**Python не потрібен**).
+
+- Завантажте потрібний файл зі сторінки [**Releases**](https://github.com/Xeon55/wt-localization/releases/latest):
+  - **`Update_WT_Units_Modified Roundels.exe`** — змінені символи націй (укр. інтерфейс)
+  - **`Update_WT_Units_DefaultRoundels.exe`** — стандартні символи (укр. інтерфейс)
+  - Також є англомовні версії з суфіксом `_EN.exe`.
+- Скрипт сам знаходить папку War Thunder (або один раз питає шлях), вмикає `testLocalization:b=yes` у `config.blk` (із бекапом `config.blk.bak`), завантажує та перевіряє свіжий `units.csv` напряму з оригінального `jaek898/wt-localization`, створює бекап старого файлу й оновлює `lang/units.csv`.
+- Якщо гра зараз запущена — після оновлення перемкніть мову в налаштуваннях гри туди й назад (напр. Укр → Англ → Укр).
+
+---
+
 The primary goal of this localization mod is to address minor inconsistencies in Gaijin's default vehicle names, not to overhaul names for historical accuracy. In general, I try to leave vehicle names as close to default as possible for the sake of recognition and familiarity. The most common changes I've made are applying more consistent syntax rules, such as stylizing Early and Late as `[E]` and `[L]`, relegating block number to the statcard in cases where it is not relevant, applying national symbols where needed to differentiate vehicles, and applying consistent formatting to British postwar aircraft (e.g., by default, Gaijin uses `FAW 20`, `F.(A.W.) Mk 9`, and `F.A.W. Mk.2`; these are changed to `FAW.20`, `FAW.9`, and `FAW.2` respectively). Israeli aircraft have had their names reverted to using their American names with a national symbol, when applicable (Ayit becomes `✡A-4N`, Baz becomes `✡F-15A`, etc.). `Yak-141` has been renamed to `Yak-41M`. Supplemental information has been added in `[brackets]` when required for differentiation; for example, multi-piece SAM systems use `[TEL]` or `[TADS]` to differentiate their launch vehicles from their target acquisition vehicles. NATO reporting names have been added to statcards for eastern vehicles, when applicable. All vehicles use the same names across all ranges; this means detail does not "pop-in" as you get closer to an enemy vehicle. This is done for the sake of consistency and is permitted, according to Stona. This lang mod works regardless of which language you use in the game.
 
 National symbols are generally used to differentiate vehicles from their origin countries. I have changed the symbol for Taiwanese vehicles to use a sun icon (`☀`) that resembles the national flag (by default, Gaijin uses the PRC stars icon across all Chinese vehicles). By default, Gaijin uses the same concentric circles roundel for British, French, Italian, Thai, Belgian, Finnish, and Iranian vehicles. To combat this, I have made of a version which replaces the French and Italian roundels with alternative symbols. If you don't like the symbols I used, you can easily replace them by using "replace all" in Notepad++ or a similar tool. You can test if a symbol will work in vehicle names by pasting it into any text box in the game. I'm always looking for new unicode characters to use as roundels, in particular for Thai vehicles, but have not found any suitable alternatives yet.
